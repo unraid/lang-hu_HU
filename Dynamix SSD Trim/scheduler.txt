@@ -1,41 +1,35 @@
-Day Date=Nap / Dátum
-HHMM=ÓÓ:PP
 
-:trim_schedule_plug:
-> Válaszd ki a TRIM ütemezését: óránkénti, napi, heti vagy havi lehetőség közül választhatsz.
+:outgoing_proxy_enable_plug:
+> Válaszd ki a használni kívánt Proxyt. Csak az online Proxyk választhatók ki.
 >
-> Az intervallum határozza meg, hogy milyen gyakran fusson az SSD TRIM a háttérben.
-:end
-
-:trim_day_of_the_week_plug:
-> Heti ütemezés kiválasztása esetén válaszd ki a napot. Egyébként le van tiltva.
-:end
-
-:trim_day_of_the_month_plug:
-> Havi ütemezés kiválasztása esetén válaszd ki a dátumot. Egyébként le van tiltva.
-:end
-
-:trim_time_of_the_day_plug:
-> Óránkénti ütemezés esetén ez állítja be az intervallumot órákban. Az intervallum mindig egész órakor (0. percben) kezdődik.
+> Ha a hálózati környezeted kimenő HTTP proxyt igényel, itt add meg.
 >
-> A többi ütemezésnél itt választhatod ki a napszakot, amikor a TRIM elinduljon.
+> A webGUI-ból és néhány rendszerfolyamatból induló kimenő kapcsolat a megadott HTTP proxyt fogja használni. A Docker konténerek telepítése és frissítése is a proxyt fogja használni, de maga a konténer nem, és a VM-ek sem.
+>
+> Egy átfogóbb megoldásért érdemes megfontolnod a <u><a href='https://docs.unraid.net/unraid-os/manual/security/vpn/#configuring-vpn-tunneled-access-for-system/' target='_blank'>_(VPN-alagutas hozzáférés a rendszerhez)_</a></u> beállítását.
 :end
 
-Any=Bármelyik
-Daily schedule=Napi ütemezés
-Hour=Óra
-Hourly schedule=Óránkénti ütemezés
-Minute=Perc
-Monthly schedule=Havi ütemezés
-Scheduled Tasks=Ütemezett feladatok
-Weekly schedule=Heti ütemezés
-Day of the month=A hónap napja
-Day of the week=A hét napja
-Every 2 hours=2 óránként
-Every 3 hours=3 óránként
-Every 4 hours=4 óránként
-Every 6 hours=6 óránként
-Every 8 hours=8 óránként
-Every hour=Óránként
-SSD TRIM schedule=SSD TRIM ütemezése
-Time of the day=Napszak
+:outgoing_proxy_name_plug:
+> Ehhez a Proxyhoz tartozó kimenő Proxy neve
+:end
+
+:outgoing_proxy_url_plug:
+> Ehhez a Proxyhoz tartozó kimenő Proxy URL-je. Az URL hitelesítő adatokkal vagy anélkül is megadható. A hitelesítő adatokat a rendszer az URL-ből fogja kinyerni.
+>
+> Ha megadsz egy felhasználónevet és jelszót, a rendszer ezeket használja új hitelesítő adatokként.
+:end
+
+:outgoing_proxy_user_plug:
+> Ehhez a Proxyhoz tartozó kimenő Proxy felhasználóneve
+:end
+
+
+Enable Outgoing Proxy=Kimenő Proxy engedélyezése
+Name=Név
+Optional=Opcionális
+Outgoing Proxy=Kimenő Proxy
+Password=Jelszó
+Please match the requested format=Kérjük, a kért formátumnak megfelelően add meg
+Required=Kötelező
+Select Proxy=Proxy kiválasztása
+User=Felhasználó
