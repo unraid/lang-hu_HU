@@ -133,7 +133,7 @@ User defined options=Felhasználó által megadott opciók
 > Vedd figyelembe, hogy a -a argumentuma körüli egyszeres idézőjelek fontosak. A dupla idézőjelek nem működnek a jelenlegi verzióban, így sajnos jelenleg nem lehetséges a '-name "*Old" -prune' szerinti szűrés.
 :end
 
-Memory available to the 'cache_dirs' script increase if it dies=A 'cache_dirs' szkript számára elérhető memória *(növeld, ha összeomlik)*
+Memory available to the cache_dirs script increase if it dies=A 'cache_dirs' szkript számára elérhető memória *(növeld, ha összeomlik)*
 Timeout during disk-idle period=Időtúllépés a lemezek üresjárati időszakában
 Timeout during initial startup or less-idle period=Időtúllépés a kezdeti induláskor vagy kevésbé üresjárati időszakban
 Timeout when all directories have been cached=Időtúllépés, amikor már minden könyvtár gyorsítótárazva van
