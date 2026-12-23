@@ -1,11 +1,11 @@
 ; Help
 ;
 :ud_settings_plus_plug:
-> **Megjegyzés:** Az 'Unassigned Devices Plus' plugin telepítése szükséges a HFS+ és exFAT lemezformátumok felcsatolásához, valamint a romboló mód engedélyezéséhez.
+> **Megjegyzés:** Az 'Unassigned Devices Plus' plugin telepítése szükséges az APFS, HFS+ és exFAT lemezformátumok felcsatolásához, valamint a romboló mód engedélyezéséhez.
 :end
 
 :ud_settings_common_script_plug:
-> Ha be van állítva, ez a szkript lefut az eszközszkript előtt. A művelet a **$ACTION** környezeti változóban található. Ügyelj arra, hogy minden parancsra a teljes útvonalával hivatkozz.
+> Ha be van állítva, ez a szkript lefut az eszközszkript előtt, amikor egy eszközt először hozzáadnak – **$ACTION**='ADD'. Az **Eszközszkript-fájl futtatása a háttérben** beállítás erre a szkriptre is érvényes.
 :end
 
 :ud_settings_destructive_plug:
@@ -17,16 +17,20 @@
 :end
 
 :ud_settings_discard_plug:
-> A discard funkciót támogató SSD-k csatolása 'discard' opcióval. Ha az SSD TRIM beállításokat használod az SSD-k rendszeres karbantartásához, ezt **Nem** értékre állíthatod.
+> A discard funkciót támogató SSD-k csatolása 'discard' opcióval. Ha az SSD TRIM-beállításokat használod az SSD-k rendszeres karbantartásához, ezt **Nem** értékre állíthatod.
 :end
 
 :ud_settings_symlinks_plug:
 > Állítsd **Igen** értékre szimbolikus hivatkozások létrehozásához a /mnt/disks/ könyvtárban a /mnt/remotes/ útvonalra.
 >
-> Ez a virtuális gépek és Docker-konténerek /mnt/disks/ csatlakozási ponthoz való visszafele kompatibilitását szolgálja.
+> Ez a virtuális gépek és Docker-konténerek /mnt/disks/ csatlakozási ponthoz való visszafelé kompatibilitását szolgálja.
 > Javasoljuk, hogy módosítsd a hozzárendeléseidet a /mnt/remotes/ csatlakozási pontra.
 >
 > Ha nincs szükséged a visszafelé kompatibilitásra, hagyd **Nem** értéken.
+:end
+
+:ud_settings_zvols_plug:
+> Bekapcsolva megjelennek a csatolt lemezeken talált ZFS-kötetek. A ZFS-kötetek csatolását az eszközbeállításokban szabályozhatod.
 :end
 
 :ud_settings_remote_share_wait_plug:
@@ -42,39 +46,48 @@
 :end
 
 :ud_settings_debug_level_plug:
-> A hibakeresési naplózási szint beállítása további naplózást ad a Hozzá nem rendelt eszközök specifikus területeihez a hibaelhárítás érdekében.
+> A hibakeresési naplózási szint beállításával a plugin a kiválasztott területről további bejegyzéseket ír a naplóba, ami segít a hibaelhárításban. Azt a szintet válaszd, amelyik a vizsgált területhez tartozik.
 >
 > Állítsd **Nincs** értékre a hibakeresési naplózás kikapcsolásához.
 >
-> Állítsd a hibakeresési naplózási szintet egy számértékre egy adott terület hibakereséséhez.
+> **Udev és forrócsatlakozás**: udev, lemezfelderítés és forrócsatlakozás hibakeresése.
 >
-> **Megjegyzés:** Ne hagyd bekapcsolva a hibakeresési naplózási szintet hosszabb ideig. Ez rengeteg naplóüzenetet adhat hozzá a rendszernaplóhoz.
+> **Újrabetöltés és aktualizálás**: segít kideríteni, hol akad el a plugin.
+>
+> **Parancsidők**: a parancsok végrehajtási ideje. **Figyelmeztetés:** nagyon sok bejegyzést ír.
+>
+> **Megjegyzés:** Ne hagyd sokáig bekapcsolva a hibakeresési naplózást, mert rengeteg bejegyzést írhat a rendszernaplóba.
 :end
 
 :ud_settings_specify_nfs_vers_plug:
-> Állítsd **NFSv3** értékre az összes távoli NFS-megosztás NFSv3 protokollal történő felcsatolásához.
+> Állítsd **Auto** értékre, hogy a rendszer az összes távoli NFS-megosztást automatikusan egyeztetett NFS-verzióval csatolja fel.
 >
-> Állítsd **NFSv4** értékre az összes távoli NFS-megosztás NFSv4 protokollal történő felcsatolásához.
->
-> Minden távoli NFS-megosztás a megadott verzióval kerül felcsatolásra.
+> Ha az **Auto** beállítás nem működik, vagy csak NFSv3-mal csatol fel, használd az **NFSv4** beállítást, mert az Unraid-verziód nem egyezteti automatikusan az NFSv4-et.
 :end
 
 :ud_settings_smb_security_plug:
-> Állítsd be az SMB-biztonság felhasználói szintjét.
+> Állítsd be az SMB-megosztás felhasználói szintjét:
 >
-> + Állítsd **Igen** értékre az SMB-biztonság engedélyezéséhez az SMB-megosztásokon. Állítsd be a hozzáférést felhasználónként a hozzáférés engedélyezéséhez, és annak meghatározásához, hogy a felhasználó írhatja-e a megosztást.
-> + Állítsd **Rejtett** értékre az SMB-biztonság engedélyezéséhez azokon az SMB-megosztásokon, amelyek nem lesznek láthatók. Állítsd be a hozzáférést felhasználónként a hozzáférés engedélyezéséhez, és annak meghatározásához, hogy a felhasználó írhatja-e a megosztást.
-> + Állítsd **Nem** értékre az eszközök, SMB/NFS és ISO csatolások nyilvános megosztásához, írási és olvasási hozzáféréssel.
+> + Állítsd **Letiltva** értékre az SMB-megosztás kikapcsolásához.
+> + Állítsd **Nyilvános** értékre az eszközök, a távoli SMB/NFS-megosztások és az ISO-csatolások nyilvános megosztásához, olvasási és írási hozzáféréssel.
+> + Állítsd **Magán** értékre az SMB-biztonság engedélyezéséhez az SMB-megosztásokon. Felhasználónként állítsd be, hogy ki férhet hozzá a megosztáshoz, és ki írhat rá.
+> + Állítsd **Magán rejtett** értékre az SMB-biztonság engedélyezéséhez olyan SMB-megosztásokon, amelyek nem lesznek láthatók. Felhasználónként állítsd be, hogy ki férhet hozzá a megosztáshoz, és ki írhat rá.
+>
+> Windows Server Signing (szerveraláírás):
+>
+> Ha Windows 11 24H2 vagy újabb verzióval nem tudod tallózni az SMB-megosztásokat, a Server Signing nevű új funkció miatt módosítanod kell néhány beállítást. Az Unraidben a Server Signing be van kapcsolva, ezért a nyilvános megosztások eléréséhez további lépések lehetnek szükségesek.
+> <a href='https://techcommunity.microsoft.com/t5/storage-at-microsoft/accessing-a-third-party-nas-with-smb-in-windows-11-24h2-may-fail/ba-p/4154300' target='_blank' rel='noopener noreferrer'>Kikapcsolhatod a Windowsban</a>, vagy ha az Unraidet bekapcsolt Server Signing mellett szeretnéd használni, a legegyszerűbb, ha az Unraidben létrehozol egy (jelszóval védett) felhasználót ugyanazzal a névvel, mint a használt Windows-fiókod; a Windows ezután bekéri a hitelesítő adatokat.
+> Ha Microsoft-fiókot használsz, jobb lehet, ha az Unraidben egyszerű nevű, jelszóval védett felhasználót hozol létre, majd a Windowsban a „Vezérlőpult → Hitelesítőadat-kezelő → Windows hitelesítő adatok → Windows hitelesítő adat hozzáadása” helyen megadod az Unraid-szerver pontos nevét és a hitelesítő adatokat.
 :end
 
 :ud_settings_case_sensitive_plug:
 > Szabályozza, hogy a fájlnevek kis- és nagybetűérzékenyek-e.
 >
-> Az **Automatikus** alapértelmezett beállítás lehetővé teszi a kis- és nagybetűérzékeny fájlneveket támogató klienseknek (Linux CIFSVFS), hogy csomagonként jelezzék a Samba szervernek, ha kis- és nagybetűérzékenyen kívánják elérni a fájlrendszert (a UNIX kis- és nagybetűérzékeny szemantikájának támogatásához). Egyetlen Windows rendszer sem támogatja a kis- és nagybetűérzékeny fájlneveket, így ennek az opciónak az automatikusra állítása számukra megegyezik a Nem beállítással; azonban a Windows kliens által átadott fájlnevek kis- és nagybetűi megőrzésre kerülnek. Ez a beállítás csökkentheti a teljesítményt nagyon nagy könyvtárak esetén, mivel a Sambának fájlnévkeresést és egyeztetést kell végeznie az átadott neveken.
+> Az **Auto** alapértelmezett beállítás lehetővé teszi a kis- és nagybetűérzékeny fájlneveket támogató klienseknek (Linux CIFS és NFS), hogy csomagonként jelezzék a Samba szervernek, ha kis- és nagybetűérzékenyen kívánják elérni a fájlrendszert (a UNIX kis- és nagybetűérzékeny szemantikájának támogatásához). Egyetlen Windows rendszer sem támogatja a kis- és nagybetűérzékeny fájlneveket, így számukra az **Auto** ugyanazt jelenti, mint a **Nem**; a Windows kliens által átadott fájlnevek kis- és nagybetűit azonban a rendszer megőrzi. Ez a beállítás csökkentheti a teljesítményt nagyon nagy könyvtárak esetén, mivel a Sambának fájlnévkeresést és egyeztetést kell végeznie az átadott neveken.
 >
 > Az **Igen** beállítás azt jelenti, hogy a fájlok azzal a kis- és nagybetűs alakkal jönnek létre, amelyet a kliens átad, és csak ugyanezzel a formával érhetők el. Ez felgyorsítja a nagyon nagy könyvtárak elérését, de egyes Windows alkalmazások nem biztos, hogy megfelelően működnek ezzel a beállítással. Például, ha a "MyFile" létrejön, de egy Windows alkalmazás megpróbálja megnyitni a "MYFILE" fájlt (ami Windowson engedélyezett), az nem lesz megtalálható.
 >
-> A **Kényszerített kisbetűs** érték speciális: az összes bejövő kliens fájlnév (nem csak az új fájlnevek) kisbetűsre lesz állítva. Más szavakkal, függetlenül attól, hogy milyen kis- és nagybetűket tartalmazó név jön létre a Windows oldalon, az csupa kisbetűvel kerül tárolásra és elérésre. Ez biztosítja, hogy minden Windows alkalmazás megfelelően megtaláljon bármely fájlt a kis- és nagybetűktől függetlenül, de a kis- és nagybetűs forma nem őrződik meg a mappalistákban.
+> A **Kisbetűsre kényszerítés** érték speciális: a rendszer minden beérkező fájlnevet (nem csak az újakat) kisbetűssé alakít. Más szavakkal, függetlenül attól, hogy milyen kis- és nagybetűket tartalmazó név jön létre a Windows oldalon, azt csupa kisbetűvel tárolja és éri el. Ez biztosítja, hogy minden Windows alkalmazás megfelelően megtaláljon bármely fájlt a kis- és nagybetűktől függetlenül, de a kis- és nagybetűs forma nem őrződik meg a mappalistákban.
 :end
 
 :ud_time_machine_plug:
@@ -86,17 +99,22 @@
 :end
 
 :ud_settings_force_user_plug:
-> Előfordulhatnak olyan esetek, amikor az SMB-megosztások jogosultságai nem a várt módon kerülnek kezelésre. Ennek a funkciónak a bekapcsolása segíthet az ilyen jogosultsági problémákon.
+> Előfordulhatnak olyan esetek, amikor a rendszer nem a várt módon kezeli az SMB-megosztások jogosultságait. Ennek a funkciónak a bekapcsolása segíthet az ilyen jogosultsági problémákon.
 > Ez a Hozzá nem rendelt eszközök segítségével felcsatolt összes eszközre érvényes.
-> Hátránya, hogy felülírja a Linux csoportjogosultságokat. Ha nem vagy biztos benne, hogy ez szükséges-e, hagyd engedélyezve.
+> Hátránya, hogy felülírja a Linux csoportjogosultságokat. Ha nem vagy biztos benne, hogy ez szükséges-e, hagyd letiltva.
 :end
 
 :ud_settings_nfs_security_plug:
-> Állítsd **Igen** értékre a Hozzá nem rendelt eszközök NFS-megosztással történő exportálásához. A megosztások Nyilvános mód esetén olvasási és írási hozzáféréssel, vagy Magán mód esetén a beállított szabállyal kerülnek exportálásra. A hozzáférés szabályozása a fájlokon és mappákon lévő jogosultsági beállításokkal történik.
+> Állítsd **Igen** értékre a Hozzá nem rendelt eszközök NFS-megosztással történő exportálásához. A rendszer a megosztásokat Nyilvános módban olvasási és írási hozzáféréssel, Magán módban a beállított szabállyal exportálja. A hozzáférés szabályozása a fájlokon és mappákon lévő jogosultsági beállításokkal történik.
 :end
 
 :ud_settings_nfs_rules_plug:
-> **Megjegyzés:** A Hozzá nem rendelt eszközök által használt normál szabály: '*(rw,sec=sys,insecure,anongid=100,anonuid=99,no_root_squash)'.
+> Minden IP-cím szabályát külön sorba írd, és a szabályt sortöréssel zárd le.
+> IP1,IP2(...) formátumú szabályt nem adhatsz meg. Az Unraid nem ilyen formátumban írja az exports fájlt.
+> Minden NFS-szabály alapértelmezett beállításai: async és no_subtree_check.
+> **Megjegyzés:**
+> A nyilvános megosztásoknál használt alapértelmezett szabály: '*(rw,sec=sys,insecure,anongid=100,anonuid=99,all_squash)'.
+> A magán megosztásoknál használt alapértelmezett szabály: '*(rw,sec=sys,insecure,anongid=100,anonuid=99,no_root_squash)'.
 :end
 
 :ud_settings_disk_pass_plug:
@@ -110,36 +128,40 @@
 :end
 
 :ud_settings_zfs_upgrade_plug:
-> Válaszd ki azt a lemezt, amelyet frissíteni szeretnél a legújabb ZFS-verzióra. A meghajtónak fel kell lennie csatolva a ZFS frissítéséhez.
+> Válaszd ki azt a lemezt, amelyet frissíteni szeretnél a legújabb ZFS-verzióra. A ZFS frissítéséhez a meghajtónak felcsatolva kell lennie.
 :end
 
 :ud_remote_server_test_plug:
-> A távoli szervereken engedélyezni kell az SMB és/vagy NFS szolgáltatást. Ez ellenőrzi, hogy az SMB és/vagy NFS portok nyitva vannak-e. Az Unraid 'showmount -e <szerver>' parancsának is meg kell mutatnia az elérhető NFS-csatolásokat.
-> Ahhoz, hogy az SMB online állapotúnak minősüljön, a távoli szerveren nyitva kell lennie az SMB portnak.
-> Ahhoz, hogy az NFS online állapotúnak minősüljön, a távoli szerveren nyitva kell lennie az NFS portnak, és a 'showmount -e' parancsnak ki kell listáznia az NFS-megosztásokat.
+> A távoli szervereken engedélyezni kell az SMB- és/vagy NFS-szolgáltatást. Ez ellenőrzi, hogy az SMB- és/vagy NFS-portok nyitva vannak-e. Az Unraid 'showmount -e <szerver>' parancsának is meg kell mutatnia az elérhető NFS-csatolásokat.
+> Ahhoz, hogy az SMB online állapotúnak minősüljön, a távoli szerveren nyitva kell lennie az SMB-portnak.
+> Ahhoz, hogy az NFS online állapotúnak minősüljön, a távoli szerveren nyitva kell lennie az NFS-portnak, és a 'showmount -e' parancsnak ki kell listáznia az NFS-megosztásokat.
 > Előfordulhat olyan eset, amikor a port nyitva van, de a 'showmount -e' nem mutat NFS-megosztásokat, így az NFS nem fog működni.
 > Ha a showmount nem ad vissza semmilyen NFS-megosztást egy elérhető távoli szerveren (például egy Synology eszköznél), az általában a következők egyikét jelenti:
 > Nincsenek exportált NFS-megosztások:
 > Előfordulhat, hogy a szerveren nincsenek NFS-exportálásra konfigurált könyvtárak. Ellenőrizd az NFS-konfigurációt a Synology eszközön, és győződj meg arról, hogy az NFS-megosztásra szánt mappák kifejezetten exportálva vannak.
 > Hozzáférési korlátozások:
 > Az NFS-megosztások konfigurálhatók IP-alapú hozzáférési korlátozásokkal. A Synology eszközök lehetővé teszik annak megadását, hogy mely IP-címek vagy hálózatok férhetnek hozzá az egyes NFS-megosztásokhoz. Ha az IP-címed nem engedélyezett, az NFS-megosztás nem jelenik meg a showmount kimenetében.
-> Az NFS szolgáltatás nincs engedélyezve:
-> Előfordulhat, hogy az NFS szolgáltatás nincs engedélyezve a Synology-n. Ellenőrizd ezt a Synology DSM beállításaiban a Vezérlőpult > Fájlszolgáltatások > NFS menüpont alatt. Engedélyezd az NFS-t, ha jelenleg ki van kapcsolva.
+> Az NFS-szolgáltatás nincs engedélyezve:
+> Előfordulhat, hogy az NFS-szolgáltatás nincs engedélyezve a Synology-n. Ellenőrizd ezt a Synology DSM beállításaiban a Vezérlőpult > Fájlszolgáltatások > NFS menüpont alatt. Engedélyezd az NFS-t, ha jelenleg ki van kapcsolva.
 > Tűzfal vagy hálózati konfiguráció:
 > A Synology eszköz rendelkezhet olyan tűzfalszabályokkal, amelyek blokkolják a showmount kérést vagy a szükséges RPC-kommunikációt. Győződj meg arról, hogy a tűzfalbeállítások engedélyezik a forgalmat az NFS-hez kapcsolódó portokon (jellemzően 2049 az NFS és 111 az RPC esetében).
 > Synology exportálási opciók:
-> A Synology NFS-beállításainál néha szükség lehet az NFS engedélyezése opció bekapcsolására a legfelső szinten, valamint az NFSv3 engedélyezése megadására, ha NFSv3-at váró klienseket használsz. Ellenőrizd a Vezérlőpult > Fájlszolgáltatások > NFS menüpontot a megfelelő konfiguráció biztosításához.
+> A Synology NFS-beállításainál néha be kell kapcsolni a legfelső szinten az NFS engedélyezése opciót, és ha NFSv3-at váró klienseket használsz, az NFSv3 engedélyezését is. Ellenőrizd a Vezérlőpult > Fájlszolgáltatások > NFS menüpontot a megfelelő konfiguráció biztosításához.
 > Az NFS engedélyezésével, a megfelelő jogosultságok konfigurálásával és az exportált könyvtárak kliens IP-címedhez való engedélyezésével a showmount parancsnak ki kell listáznia az elérhető exportálásokat.
 :end
 
 Add=Hozzáadás
+After upgrading, the disk may not be mountable in previous versions of Unraid=Frissítés után előfordulhat, hogy a lemez nem csatolható fel az Unraid korábbi verzióiban
 Auto Mount USB Devices=USB-eszközök automatikus csatolása
 Case-sensitive names=Kis- és nagybetűérzékeny nevek
 Change Disk UUID=Lemez UUID módosítása
+Change the disk UUID=A lemez UUID-jának módosítása
 Change UUID=UUID módosítása
+Clear the last test results=Az utolsó teszteredmények törlése
 Command times=Parancsidők
 Common Script=Közös szkript
 Common Settings=Közös beállítások
+Debug Log Level=Hibakeresési naplózási szint
 Destructive Mode=Romboló mód
 Disabled=Letiltva
 Disk spin down is managed by Unraid=A lemezek leállítását az Unraid kezeli
@@ -147,27 +169,33 @@ Enable NFS export=NFS-exportálás engedélyezése
 Enable SMB Security=SMB-biztonság engedélyezése
 Enable Time Machine=Time Machine engedélyezése
 Enter Disk Password=Add meg a lemez jelszavát
-Enter the Remote Server name or IP address and the results from the Remote Server Test will show in the Result text area=Add meg a távoli szerver nevét vagy IP-címét, és a Távoli szerver tesztjének eredményei az **Eredmény** szövegmezőben jelennek meg
+Enter NFS Rules=Add meg az NFS-szabályokat
+Enter the Remote Server name or IP address and the results from the Unassigned Devices Remote Server Test will show in the Result text area=Add meg a távoli szerver nevét vagy IP-címét, és a Hozzá nem rendelt eszközök távoliszerver-tesztjének eredményei az **Eredmény** szövegmezőben jelennek meg
 Enter Pool Mount Point=Add meg a pool csatlakozási pontját
-Legacy Mount Point Compatibility=Régi csatlakozási pont kompatibilitás
+Legacy Mount Point Compatibility=Régi csatlakozási pontok kompatibilitása
 Mount SSDs with discard option=SSD-k csatolása discard opcióval
 NFS Security=NFS-biztonság
 NFS Settings=NFS-beállítások
+NFS must be enabled in Settings->NFS for NFS support=Az NFS támogatásához az NFS-t engedélyezni kell a Beállítások -> NFS menüpontban
 NFS must be enabled in Settings->NFS to enable NFS Export=Az NFS-exportálás engedélyezéséhez az NFS-t engedélyezni kell a Beállítások -> NFS menüpontban
 NFS Version to use when Mounting Remote Shares=Távoli megosztások csatolásakor használandó NFS-verzió
 Public=Nyilvános
 Private=Magán
 Private Hidden=Magán rejtett
 Refresh and Update=Újrabetöltés és aktualizálás
+Remote Server Test=Távoli szerver tesztje
 Remote Share Mount Wait Time=Távoli megosztások csatolási várakozási ideje
+Result of Remote Server Test=A távoli szerver tesztjének eredménye
 Rule=Szabály
 Select Disk=Válassz lemezt
 See Help=Lásd a súgót
+Server Name or IP Address not entered=Nincs megadva a szerver neve vagy IP-címe
 Set Encrypted Disk Password=Titkosított lemez jelszavának beállítása
 Set Password=Jelszó beállítása
 Set Pool Mount Point=Pool csatlakozási pontjának beállítása
 Set the Pool Mount Point for this disk=Állítsd be a pool csatlakozási pontját ehhez a lemezhez
 Set the disk Password=Állítsd be a lemez jelszavát
+Show ZFS Volumes on Disks=ZFS-kötetek megjelenítése a lemezeken
 SMB Settings=SMB-beállítások
 SMB Sharing=SMB-megosztás
 Specify SMB Version when Mounting Remote Shares=SMB-verzió megadása távoli megosztások csatolásakor
@@ -178,10 +206,12 @@ Test the Remote Server=Távoli szerver tesztelése
 The Unassigned Devices Plus plugin must be installed to enable Destructive Mode=A Romboló mód engedélyezéséhez az Unassigned Devices Plus plugin telepítése szükséges
 This is a tool to help troubleshoot Remote Servers ability to serve SMB and NFS shares=Ez egy eszköz a távoli szerverek SMB- és NFS-megosztási képességének hibaelhárításához
 Time Machine volume size limit=Time Machine kötet méretkorlátja
+to enable Destructive Mode=a Romboló mód engedélyezéséhez
 to SMB share config=az SMB-megosztás konfigurációjához
 Udev and Hotplug=Udev és forrócsatlakozás
 Unassigned Devices=Hozzá nem rendelt eszközök
 Unraid 6.10 or later is required for NFSv4 support=Az NFSv4 támogatásához Unraid 6.10 vagy újabb verzió szükséges
+Upgrade ZFS on disk to the latest=A lemezen lévő ZFS frissítése a legújabb verzióra
 Upgrade ZFS Pool=ZFS pool frissítése
 Use only when directed for support because the messages can flood the log=Csak akkor használd, ha a támogatás kérte, mert az üzenetek eláraszthatják a naplót
 Warning=Figyelmeztetés
